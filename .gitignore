@@ -1,0 +1,36 @@
+# Local deployment records and machine-specific backups (never commit)
+DeploymentBackups/
+
+# Python caches / bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.code-workspace
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary / swap files
+*.tmp
+*.bak
+*.swp
+*~
+*.orig
+*.rej
+
+# Local test / build scratch directories
+.pytest_cache/
+.coverage
+htmlcov/
+Test/QEMU/_work/
+*.qemu-work/
+
+# Local tooling
+.venv/
+venv/
