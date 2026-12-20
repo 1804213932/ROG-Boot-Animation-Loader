@@ -1,0 +1,146 @@
+{
+  "pipeline": "build_assets.py",
+  "input": "/home/user/work/ROG-Boot-Animation/Input/2643.mp4",
+  "input_sha256": "b7b9a3c6c868d5a5b73eda469cf1abb3ad75f2b64e3fce61dd674a5e5f66b164",
+  "output": "/home/user/work/asset1080/ROG_ANIMATION.ROGPAK",
+  "output_size_bytes": 9278440,
+  "output_sha256": "97f37f237ad0013c99b67474da700248115cb7237e11ac0b0b0d37c494ea3566",
+  "parameters": {
+    "fps": 30,
+    "fps_num": 30,
+    "fps_den": 1,
+    "width": 1920,
+    "height": 1080,
+    "hold_frame": null,
+    "from_qoi": false,
+    "clean_near_black": 8,
+    "watermark_rect": "1280,0,1919,169"
+  },
+  "timestamps": {
+    "finished_at": "2026-12-20T17:12:43+0800"
+  },
+  "steps": [
+    {
+      "name": "extract_video",
+      "command": [
+        "/opt/python3.12/bin/python3",
+        "/home/user/work/ROG-Boot-Animation/Tools/extract_video.py",
+        "--input",
+        "/home/user/work/ROG-Boot-Animation/Input/2643.mp4",
+        "--frames-dir",
+        "/home/user/work/asset1080_work/Extracted",
+        "--meta-dir",
+        "/home/user/work/asset1080_work/Meta",
+        "--fps",
+        "30",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--clean-near-black",
+        "8",
+        "--watermark-rect",
+        "1280,0,1919,169"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 47.825,
+      "log": "/home/user/work/asset1080_work/Meta/build_assets_logs/extract_video.log"
+    },
+    {
+      "name": "encode_qoi",
+      "command": [
+        "/opt/python3.12/bin/python3",
+        "/home/user/work/ROG-Boot-Animation/Tools/encode_qoi.py",
+        "--frames-dir",
+        "/home/user/work/asset1080_work/Extracted",
+        "--out-dir",
+        "/home/user/work/asset1080_work/QOI",
+        "--meta-dir",
+        "/home/user/work/asset1080_work/Meta",
+        "--width",
+        "1920",
+        "--height",
+        "1080"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 51.495,
+      "log": "/home/user/work/asset1080_work/Meta/build_assets_logs/encode_qoi.log"
+    },
+    {
+      "name": "pack_rogpak",
+      "command": [
+        "/opt/python3.12/bin/python3",
+        "/home/user/work/ROG-Boot-Animation/Tools/pack_rogpak.py",
+        "--qoi-dir",
+        "/home/user/work/asset1080_work/QOI",
+        "--output",
+        "/home/user/work/asset1080/ROG_ANIMATION.ROGPAK",
+        "--meta-dir",
+        "/home/user/work/asset1080_work/Meta",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--fps-num",
+        "30",
+        "--fps-den",
+        "1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.877,
+      "log": "/home/user/work/asset1080_work/Meta/build_assets_logs/pack_rogpak.log"
+    },
+    {
+      "name": "verify_rogpak",
+      "command": [
+        "/opt/python3.12/bin/python3",
+        "/home/user/work/ROG-Boot-Animation/Tools/verify_rogpak.py",
+        "--input",
+        "/home/user/work/asset1080/ROG_ANIMATION.ROGPAK",
+        "--png-dir",
+        "/home/user/work/asset1080_work/Extracted",
+        "--report",
+        "/home/user/work/asset1080_work/Meta/rogpak_verify_report.json",
+        "--compare-frames"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.555,
+      "log": "/home/user/work/asset1080_work/Meta/build_assets_logs/verify_rogpak.log"
+    }
+  ],
+  "build_report_summary": {
+    "version": "1.0",
+    "width": 1920,
+    "height": 1080,
+    "fps_numerator": 30,
+    "fps_denominator": 1,
+    "frame_count": 136,
+    "hold_frame_index": 130,
+    "trailing_hold_frames": 5,
+    "file_size": 9278440,
+    "index_crc32": "c3784949",
+    "data_crc32": "ca6601d4",
+    "header_crc32": "a7bc9acd",
+    "file_crc32": "26bc578c",
+    "file_sha256": "97f37f237ad0013c99b67474da700248115cb7237e11ac0b0b0d37c494ea3566"
+  },
+  "verify_report_summary": {
+    "valid": true,
+    "errors": [],
+    "version": "1.0",
+    "width": 1920,
+    "height": 1080,
+    "fps_numerator": 30,
+    "fps_denominator": 1,
+    "frame_count": 136,
+    "hold_frame_index": 130,
+    "trailing_hold_frames": 5,
+    "file_size": 9278440,
+    "file_sha256": "97f37f237ad0013c99b67474da700248115cb7237e11ac0b0b0d37c494ea3566",
+    "header_crc32": "a7bc9acd",
+    "index_crc32": "c3784949",
+    "data_crc32": "ca6601d4",
+    "frames_decoded": 136,
+    "frames_pixel_compared": 136
+  }
+}
