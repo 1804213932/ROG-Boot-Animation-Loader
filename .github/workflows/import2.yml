@@ -1,0 +1,38 @@
+name: Import project via clone
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone, download, copy, commit and clean up
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git --version
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/1804213932/ROG-Boot-Animation-Loader.git" repo
+          cd repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          curl -L --fail --retry 3 -o /tmp/rogboot.zip "https://aka.doubaocdn.com/s/tlQYWJUjYK"
+          rm -rf /tmp/rogboot_src
+          mkdir -p /tmp/rogboot_src
+          unzip -q /tmp/rogboot.zip -d /tmp/rogboot_src
+          rsync -a --ignore-existing --exclude '.git/' --exclude 'DeploymentBackups/' /tmp/rogboot_src/ ./
+          echo "Source files: $(find /tmp/rogboot_src -type f | wc -l)"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No new files to commit"
+          else
+            git commit -m "Import full project files from local workspace"
+            git push origin HEAD:main
+          fi
+          git rm -f .github/workflows/import-project.yml .github/workflows/import2.yml
+          git commit -m "Remove temporary import workflows"
+          git push origin HEAD:main
