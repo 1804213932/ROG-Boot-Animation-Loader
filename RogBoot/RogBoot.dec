@@ -1,0 +1,21 @@
+## @file
+#  ROG Boot Animation Loader package declarations
+##
+## SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = RogBoot
+  PACKAGE_GUID                   = 7B3C6F02-2D61-4A8E-9D39-5E0D4C0A1B00
+  PACKAGE_VERSION                = 1.0.0
+
+[Includes]
+
+[LibraryClasses]
+
+[Guids]
+
+[Protocols]
+
+[PcdsFixedAtBuild]

@@ -1,0 +1,70 @@
+## @file
+#  ROG Boot Animation Loader (UEFI x64 application)
+##
+## SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = RogBoot
+  FILE_GUID                      = 7B3C6F02-2D61-4A8E-9D39-5E0D4C0A1B01
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  RogBoot.c
+  RogCommon.h
+  Common/RogFile.c
+  Common/RogFile.h
+  Config/RogConfig.c
+  Config/RogConfig.h
+  Debug/RogDebug.c
+  Debug/RogDebug.h
+  Graphics/RogGraphics.c
+  Graphics/RogGraphics.h
+  Animation/RogCrc32.c
+  Animation/RogCrc32.h
+  Animation/RogQoi.c
+  Animation/RogQoi.h
+  Animation/RogPak.c
+  Animation/RogPak.h
+  Animation/RogAnimation.c
+  Animation/RogAnimation.h
+  Input/RogInput.c
+  Input/RogInput.h
+  Security/SecureBoot.c
+  Security/SecureBoot.h
+  Boot/WindowsBoot.c
+  Boot/WindowsBoot.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiLib
+  UefiApplicationEntryPoint
+  PrintLib
+  DevicePathLib
+  DebugLib
+  PcdLib
+
+[Protocols]
+  gEfiGraphicsOutputProtocolGuid        ## CONSUMES
+  gEfiSimpleFileSystemProtocolGuid      ## CONSUMES
+  gEfiLoadedImageProtocolGuid           ## CONSUMES
+  gEfiSimpleTextInProtocolGuid          ## CONSUMES
+  gEfiSimpleTextInputExProtocolGuid        ## CONSUMES
+  gEfiDevicePathProtocolGuid            ## CONSUMES
+  gEfiSerialIoProtocolGuid              ## SOMETIMES_CONSUMES
+
+[Guids]
+  gEfiGlobalVariableGuid                ## CONSUMES
+  gEfiFileInfoGuid                      ## CONSUMES
+  gEfiFileSystemInfoGuid                ## CONSUMES
+  gEfiImageSecurityDatabaseGuid         ## CONSUMES
