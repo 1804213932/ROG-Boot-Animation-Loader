@@ -1,0 +1,459 @@
+{
+  "generated_at": "2026-12-20T21:35:44+0800",
+  "environment": {
+    "qemu": "QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.32)",
+    "ovmf_dir": "/usr/share/OVMF",
+    "edk2": "/home/user/work/edk2",
+    "debug_build": "/home/user/work/edk2/Build/RogBoot/DEBUG_GCC5/X64",
+    "release_build": "/home/user/work/edk2/Build/RogBoot/RELEASE_GCC5/X64",
+    "classification": "QEMU + OVMF simulation only; not target-hardware validation"
+  },
+  "summary": {
+    "total": 18,
+    "pass": 18,
+    "fail": 0,
+    "skip": 0
+  },
+  "results": [
+    {
+      "name": "demo_keep_1024x768",
+      "group": "demo",
+      "description": "GOP/demo full playback @ 1024x768 Keep (letterbox)",
+      "status": "PASS",
+      "duration_s": 10.93,
+      "details": {
+        "measured_fps_ovmf": 29.86,
+        "playback_start_to_final_wall_s": 4.346,
+        "final_compare_1024x768": {
+          "size_match": true,
+          "mismatch_pixels": 0,
+          "mismatch_pct": 0.0,
+          "max_channel_diff": 0
+        },
+        "mid_letterbox": {
+          "dest": [
+            0,
+            96,
+            1024,
+            576
+          ],
+          "outside_nonblack_pixels": 0
+        },
+        "final_letterbox": {
+          "dest": [
+            0,
+            96,
+            1024,
+            576
+          ],
+          "outside_nonblack_pixels": 0
+        }
+      },
+      "artifacts": [
+        "demo_keep_1024x768_mid.png",
+        "demo_keep_1024x768_final.png",
+        "demo_keep_1024x768_result.png",
+        "demo_keep_1024x768.serial.log",
+        "demo_keep_1024x768_ROGBOOT.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "demo_720p_scaled",
+      "group": "demo",
+      "description": "GOP mode switch 1280x720 scaled fit from 1080p asset",
+      "status": "PASS",
+      "duration_s": 10.35,
+      "details": {
+        "graphics_mode": "1280x720",
+        "final_compare": {
+          "size_match": true,
+          "mismatch_pixels": 0,
+          "mismatch_pct": 0.0,
+          "max_channel_diff": 0
+        }
+      },
+      "artifacts": [
+        "demo_720p_scaled_final.png",
+        "demo_720p_scaled.serial.log",
+        "demo_720p_scaled_ROGBOOT.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "demo_1080p_exact",
+      "group": "demo",
+      "description": "GOP mode switch 1920x1080 direct Blt (DirtyRect ON)",
+      "status": "PASS",
+      "duration_s": 10.44,
+      "details": {
+        "graphics_mode": "1920x1080",
+        "final_compare": {
+          "size_match": true,
+          "mismatch_pixels": 0,
+          "mismatch_pct": 0.0,
+          "max_channel_diff": 0
+        }
+      },
+      "artifacts": [
+        "demo_1080p_exact_final.png",
+        "demo_1080p_exact.serial.log",
+        "demo_1080p_exact_ROGBOOT.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "demo_1080p_nodirty",
+      "group": "demo",
+      "description": "1920x1080 full-frame Blt (DirtyRect OFF) baseline",
+      "status": "PASS",
+      "duration_s": 10.51,
+      "details": {
+        "final_compare": {
+          "size_match": true,
+          "mismatch_pixels": 0,
+          "mismatch_pct": 0.0,
+          "max_channel_diff": 0
+        },
+        "dirty_rect": "OFF"
+      },
+      "artifacts": [
+        "demo_1080p_nodirty_final.png",
+        "demo_1080p_nodirty.serial.log",
+        "demo_1080p_nodirty_ROGBOOT.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "esc_skip",
+      "group": "demo",
+      "description": "ESC skip to final logo and latency",
+      "status": "PASS",
+      "duration_s": 6.7,
+      "details": {
+        "esc_skip_latency_s": 0.177,
+        "played_before_skip": 26,
+        "final_compare": {
+          "size_match": true,
+          "mismatch_pixels": 0,
+          "mismatch_pct": 0.0,
+          "max_channel_diff": 0
+        }
+      },
+      "artifacts": [
+        "esc_skip_final.png",
+        "esc_skip_result.png",
+        "esc_skip.serial.log",
+        "esc_skip_ROGBOOT.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "s_skip",
+      "group": "demo",
+      "description": "S key skip to final logo",
+      "status": "PASS",
+      "duration_s": 5.64,
+      "details": {
+        "s_key_skip": true
+      },
+      "artifacts": [
+        "s_skip.serial.log",
+        "s_skip_ROGBOOT.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "f1_debug_pause_resume",
+      "group": "demo",
+      "description": "F1 debug pause screen and resume",
+      "status": "PASS",
+      "duration_s": 12.38,
+      "details": {
+        "pause_screen_static": {
+          "size_match": true,
+          "mismatch_pixels": 0,
+          "mismatch_pct": 0.0,
+          "max_channel_diff": 0
+        },
+        "final_compare": {
+          "size_match": true,
+          "mismatch_pixels": 0,
+          "mismatch_pct": 0.0,
+          "max_channel_diff": 0
+        }
+      },
+      "artifacts": [
+        "f1_debug_pause_resume_pause.png",
+        "f1_debug_pause_resume_pause_held.png",
+        "f1_debug_pause_resume_final.png",
+        "f1_debug_pause_resume.serial.log",
+        "f1_debug_pause_resume_ROGBOOT.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "missing_rogpak",
+      "group": "demo",
+      "description": "Missing ROGPAK safe error path",
+      "status": "PASS",
+      "duration_s": 4.81,
+      "details": {
+        "error": "missing ROGPAK handled; asset error screen shown; no playback"
+      },
+      "artifacts": [
+        "missing_rogpak_error.png",
+        "missing_rogpak.serial.log",
+        "missing_rogpak_ROGBOOT.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "corrupt_rogpak_data_crc",
+      "group": "demo",
+      "description": "Corrupt ROGPAK payload detected by data CRC32",
+      "status": "PASS",
+      "duration_s": 4.95,
+      "details": {
+        "error": "flipped payload byte detected by data CRC32 before playback"
+      },
+      "artifacts": [
+        "corrupt_rogpak_data_crc_error.png",
+        "corrupt_rogpak_data_crc.serial.log",
+        "corrupt_rogpak_data_crc_ROGBOOT.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "truncated_rogpak_length",
+      "group": "demo",
+      "description": "Truncated ROGPAK rejected by file length check",
+      "status": "PASS",
+      "duration_s": 5.0,
+      "details": {
+        "error": "truncated ROGPAK rejected by header file-size check"
+      },
+      "artifacts": [
+        "truncated_rogpak_length_error.png",
+        "truncated_rogpak_length.serial.log",
+        "truncated_rogpak_length_ROGBOOT.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "chainload_unique_release",
+      "group": "chain",
+      "description": "Chainload unique Windows Boot Manager (Release EFI + stub)",
+      "status": "PASS",
+      "duration_s": 14.5,
+      "details": {
+        "final_compare": {
+          "size_match": true,
+          "mismatch_pixels": 0,
+          "mismatch_pct": 0.0,
+          "max_channel_diff": 0
+        },
+        "provision": [
+          "TEST PROVISION",
+          "volume dp=present",
+          "bootmgfw stub exists=YES",
+          "RogBoot.efi exists=YES",
+          "Set Boot0010=OK",
+          "Set Boot0011=OK",
+          "Set BootOrder=OK (2 entries)"
+        ],
+        "windows_stub": [
+          "WINDOWS_BOOT_STUB_STARTED",
+          "This is the QEMU test stub, not Microsoft bootmgfw.efi.",
+          "RogBoot LoadImage + StartImage handoff reached this image successfully.",
+          "LoadedImage LoadOptionsSize=0"
+        ],
+        "qemu_exit_code": 0
+      },
+      "artifacts": [
+        "chainload_unique_release_final.png",
+        "chainload_unique_release.serial.log",
+        "chainload_unique_release_ROGBOOT.log",
+        "chainload_unique_release_WINDOWS_STUB.log",
+        "chainload_unique_release_PROVISION.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "chainload_hackbgrt_auto",
+      "group": "chain",
+      "description": "Chainload HackBGRT custom path via Target=HackBGRT (Release EFI + stub)",
+      "status": "PASS",
+      "duration_s": 14.37,
+      "details": {
+        "rogoo_log_excerpt": [
+          "[INFO]  config: Debug=0 WriteLog=1 WindowsAutoDetect=1 Target=\"HackBGRT\" BootEntry=\"\"",
+          "[INFO]  WindowsBoot: Boot0013 active=1 desc=\"HackBGRT\" path=\"\\EFI\\HackBGRT\\loader.efi\" nameMatch=1 pathMatch=0",
+          "[INFO]  WindowsBoot: unique auto-detected entry Boot0013",
+          "[INFO]  WindowsBoot: LocateDevicePath found SimpleFileSystem handle=1E9E1B98 for Boot0013",
+          "[INFO]  WindowsBoot: volume found, target \\EFI\\HackBGRT\\loader.efi readable, PE magic OK, size=7296 bytes",
+          "[INFO]  WindowsBoot: booting Boot0013 \"HackBGRT\" -> \"\\EFI\\HackBGRT\\loader.efi\"",
+          "[INFO]  WindowsBoot: LoadImage succeeded, child handle=1E8E2B18"
+        ],
+        "windows_stub": [
+          "WINDOWS_BOOT_STUB_STARTED",
+          "This is the QEMU test stub, not Microsoft bootmgfw.efi.",
+          "RogBoot LoadImage + StartImage handoff reached this image successfully.",
+          "LoadedImage LoadOptionsSize=0"
+        ],
+        "qemu_exit_code": 0,
+        "result": "Target=HackBGRT auto-detected Boot0013 and chain-loaded \\EFI\\HackBGRT\\loader.efi"
+      },
+      "artifacts": [
+        "chainload_hackbgrt_auto.serial.log",
+        "chainload_hackbgrt_auto_ROGBOOT.log",
+        "chainload_hackbgrt_auto_WINDOWS_STUB.log",
+        "chainload_hackbgrt_auto_PROVISION.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "chainload_hackbgrt_manual",
+      "group": "chain",
+      "description": "Chainload HackBGRT custom path via explicit BootEntry=Boot0013",
+      "status": "PASS",
+      "duration_s": 14.24,
+      "details": {
+        "rogoo_log_excerpt": [
+          "[INFO]  config: Debug=0 WriteLog=1 WindowsAutoDetect=1 Target=\"No Such Target\" BootEntry=\"Boot0013\"",
+          "[INFO]  WindowsBoot: manual selector active: Boot0013",
+          "[INFO]  WindowsBoot: Boot0013 active=1 desc=\"HackBGRT\" path=\"\\EFI\\HackBGRT\\loader.efi\" nameMatch=0 pathMatch=0",
+          "[INFO]  WindowsBoot: LocateDevicePath found SimpleFileSystem handle=1E9E1B98 for Boot0013",
+          "[INFO]  WindowsBoot: volume found, target \\EFI\\HackBGRT\\loader.efi readable, PE magic OK, size=7296 bytes",
+          "[INFO]  WindowsBoot: booting Boot0013 \"HackBGRT\" -> \"\\EFI\\HackBGRT\\loader.efi\"",
+          "[INFO]  WindowsBoot: LoadImage succeeded, child handle=1E8E2B18"
+        ],
+        "windows_stub": [
+          "WINDOWS_BOOT_STUB_STARTED",
+          "This is the QEMU test stub, not Microsoft bootmgfw.efi.",
+          "RogBoot LoadImage + StartImage handoff reached this image successfully.",
+          "LoadedImage LoadOptionsSize=0"
+        ],
+        "qemu_exit_code": 0,
+        "result": "BootEntry=Boot0013 manually selected and chain-loaded custom target path"
+      },
+      "artifacts": [
+        "chainload_hackbgrt_manual.serial.log",
+        "chainload_hackbgrt_manual_ROGBOOT.log",
+        "chainload_hackbgrt_manual_WINDOWS_STUB.log",
+        "chainload_hackbgrt_manual_PROVISION.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "chainload_hackbgrt_shortform",
+      "group": "chain",
+      "description": "Chainload HackBGRT short-form Boot#### (LocateDevicePath fallback + file scan)",
+      "status": "PASS",
+      "duration_s": 15.15,
+      "details": {
+        "rogoo_log_excerpt": [
+          "[INFO]  config: Debug=0 WriteLog=1 WindowsAutoDetect=1 Target=\"HackBGRT\" BootEntry=\"\"",
+          "[INFO]  WindowsBoot: Boot0014 active=1 desc=\"HackBGRT\" path=\"\\EFI\\HackBGRT\\loader.efi\" nameMatch=1 pathMatch=0",
+          "[INFO]  WindowsBoot: unique auto-detected entry Boot0014",
+          "[INFO]  WindowsBoot: LocateDevicePath failed (NOT_FOUND); fallback volume scan matched handle=1E9E1B98 hdMatch=0 for \\EFI\\HackBGRT\\loader.efi",
+          "[INFO]  WindowsBoot: volume found, target \\EFI\\HackBGRT\\loader.efi readable, PE magic OK, size=7296 bytes",
+          "[INFO]  WindowsBoot: booting Boot0014 \"HackBGRT\" -> \"\\EFI\\HackBGRT\\loader.efi\"",
+          "[INFO]  WindowsBoot: LoadImage succeeded, child handle=1D58AF98"
+        ],
+        "windows_stub": [
+          "WINDOWS_BOOT_STUB_STARTED",
+          "This is the QEMU test stub, not Microsoft bootmgfw.efi.",
+          "RogBoot LoadImage + StartImage handoff reached this image successfully.",
+          "LoadedImage LoadOptionsSize=0"
+        ],
+        "qemu_exit_code": 0,
+        "result": "Short-form Boot0014 exercised LocateDevicePath fallback volume scan and chain-loaded HackBGRT"
+      },
+      "artifacts": [
+        "chainload_hackbgrt_shortform.serial.log",
+        "chainload_hackbgrt_shortform_ROGBOOT.log",
+        "chainload_hackbgrt_shortform_WINDOWS_STUB.log",
+        "chainload_hackbgrt_shortform_PROVISION.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "chainload_ambiguous_no_guess",
+      "group": "chain",
+      "description": "Chainload multiple name matches -> no guess/no LoadImage",
+      "status": "PASS",
+      "duration_s": 15.27,
+      "details": {
+        "result": "2 name-matching entries -> RogBoot refused to guess, no LoadImage/StartImage; failure screen shown",
+        "after_return": "RogBoot returned to firmware; BDS continued to next BootOrder entry (Windows Boot Manager) -> test stub shut down QEMU (rc=0)",
+        "qemu_exit_code": 0
+      },
+      "artifacts": [
+        "chainload_ambiguous_no_guess_failure.png",
+        "chainload_ambiguous_no_guess.serial.log",
+        "chainload_ambiguous_no_guess_ROGBOOT.log",
+        "chainload_ambiguous_no_guess_WINDOWS_STUB.log",
+        "chainload_ambiguous_no_guess_PROVISION.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "chainload_missing_entry",
+      "group": "chain",
+      "description": "Chainload no Windows entry -> safe failure screen",
+      "status": "PASS",
+      "duration_s": 11.14,
+      "details": {
+        "result": "no Windows Boot Manager entry -> safe failure screen, no LoadImage"
+      },
+      "artifacts": [
+        "chainload_missing_entry_failure.png",
+        "chainload_missing_entry.serial.log",
+        "chainload_missing_entry_ROGBOOT.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "secureboot_unsigned_rejected",
+      "group": "secure",
+      "description": "Secure Boot unsigned EFI rejected by OVMF firmware",
+      "status": "PASS",
+      "duration_s": 4.93,
+      "details": {
+        "result": "unsigned BOOTX64.EFI rejected by OVMF Secure Boot before RogBoot entry point",
+        "firmware_serial": [
+          "BdsDxe: failed to load Boot0001 \"UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:03.0-1\" from PciRoot(0x0)/Pci(0x3,0x0)/USB(0x0,0x0): Access Denied",
+          "BdsDxe: failed to start Boot0002 \"EFI Internal Shell\" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1): Security Violation"
+        ]
+      },
+      "artifacts": [
+        "secureboot_unsigned_rejected.serial.log"
+      ],
+      "error": ""
+    },
+    {
+      "name": "secureboot_signed_snakeoil",
+      "group": "secure",
+      "description": "Secure Boot signed EFI accepted + state detection (test key)",
+      "status": "PASS",
+      "duration_s": 10.82,
+      "details": {
+        "signed_with": "OVMF test snakeoil key (NOT a production/production-trusted key)",
+        "final_compare": {
+          "size_match": true,
+          "mismatch_pixels": 0,
+          "mismatch_pct": 0.0,
+          "max_channel_diff": 0
+        }
+      },
+      "artifacts": [
+        "secureboot_signed_snakeoil_final.png",
+        "secureboot_signed_snakeoil_result.png",
+        "secureboot_signed_snakeoil.serial.log",
+        "secureboot_signed_snakeoil_ROGBOOT.log"
+      ],
+      "error": ""
+    }
+  ]
+}

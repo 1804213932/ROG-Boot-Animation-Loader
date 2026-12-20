@@ -1,0 +1,85 @@
+[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:03.0-1" from PciRoot(0x0)/Pci(0x3,0x0)/USB(0x0,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:03.0-1" from PciRoot(0x0)/Pci(0x3,0x0)/USB(0x0,0x0)
+@@ROGBOOT_EVENT:BOOT_START@@
+[INFO]  config: BootMode=Demo AnimationEnabled=1 FPS=30 Size=1920x1080 Loop=0 AutoPlay=1 AllowSkip=1 DirtyRect=1 DisplayMode=720p
+[INFO]  config: Debug=1 WriteLog=1 WindowsAutoDetect=1 Target="Windows Boot Manager" BootEntry=""
+[INFO]  TSC calibrated: 2601 ticks/us (100 ms UEFI Stall)
+[INFO]  SecureBoot: state=DISABLED variable=present SetupMode=present(1) AuditMode=absent(0) DeployedMode=absent(0)
+[INFO]  SecureBoot: PK=absent(0) KEK=absent(0) db=absent(0) dbx=absent(0) [presence only, never modified]
+[INFO]  SecureBoot: PE certificate table=ABSENT (0 bytes)
+[INFO]  SecureBoot: launch state=UNENFORCED (Safe to run unsigned development EFI on this test unit)
+[INFO]  Input: protocol=SimpleTextInputEx available=YES
+[INFO]  App: ROG Boot Animation Loader v27.0.1 starting (image=\EFI\BOOT\BOOTX64.EFI)
+[INFO]  GOP: found; mode=0/30 1024x768 format=BGRX ppsl=1024 fb=0xC0000000 fbSize=3145728
+[INFO]  GOP: modes available 1280x720=YES 1920x1080=YES; requested DisplayMode=720p
+[INFO]  GOP: switched to 1280x720 format=BGRX ppsl=1280 fb=0xC0000000
+@@ROGBOOT_EVENT:GOP_READY@@
+[INFO]  ROGPAK: header OK version=1.0 size=1920x1080 fps=30/1 frames=136 holdFrame=130 trailingHold=5
+[INFO]  ROGPAK: headerCRC=EFD82CD0 indexCRC=3A795FC3 dataCRC=52803E79 fileSize=8652600 maxFrameSize=101311 cache=262144 bytes
+[INFO]  ROG BOOT LOADER
+[INFO]  =========================
+[INFO]   UEFI Architecture : X64
+[INFO]   GOP Status        : OK
+[INFO]   Graphics Mode     : 1280x720 (mode 9/30, requested 720p)
+[INFO]   Pixel Format      : BGRX
+[INFO]   Animation File    : FOUND
+[INFO]   Animation Format  : ROGPAK 1.0
+[INFO]   Animation Size    : 1920x1080
+[INFO]   Animation FPS     : 30/1
+[INFO]   Frame Count       : 136 (hold frame 130, trailing slots 5)
+[INFO]   Animation Status  : PLAYING
+[INFO]   Secure Boot       : DISABLED (SetupMode=ON, certTable=ABSENT)
+[INFO]   Boot Device       : "ROGTEST" / \EFI\BOOT\BOOTX64.EFI
+[INFO]   Boot Mode         : Demo
+[INFO]   Chainload Target  : NOT REQUIRED (DEMO)
+[INFO]  =========================
+@@ROGBOOT_EVENT:BOOT_BANNER@@
+[INFO]  Animation: ROGPAK valid, frames=136 holdFrame=130 trailingSlots=5 sourceFPS=30/1 (~30 FPS)
+[INFO]  Animation: DirtyRect optimization=ON; scaler=direct-1080p
+[INFO]  GOP: scaler source=1920x1080 dest=1280x720 at (0,0) on 1280x720; scale=nearest-neighbour
+[INFO]  GOP: scaler buffer allocated, 3686400 bytes, x-map 1280 entries, y-map 720 entries
+@@ROGBOOT_EVENT:PASS_BEGIN@@
+[INFO]  Animation: frame 0000 shown
+@@ROGBOOT_EVENT:PLAYBACK_START@@
+@@ROGBOOT_EVENT:FINAL_FRAME@@
+[INFO]  Animation: final logo frame 130 displayed (lastRendered=130 played=131 skipped=NO adaptive24=NO)
+[INFO]  Animation: summary completed=YES skipped=NO played=131 sequential=131 intervals=130 lateSkips=0 lateTicks=0 decodeErrors=0 drawErrors=0 adaptive24=NO finalFps=30
+[INFO]  Animation: timing timeline=4497236 us intervals=130 avgInterval=33419 us min=18674 us max=52851 us measuredFPS=29.92 valid=YES finalTailHold=1352189 us totalRun=5703442 us paused=0 us
+[INFO]  Animation: profile frames=131 dirtyBlits=130 fullBlits=0 emptyDraws=1 blitPixels=4671339
+[INFO]  Animation: profile avgRead=807 us maxRead=2324 us avgDecode=6493 us maxDecode=18899 us avgScale=195 us maxScale=469 us avgBlt=145 us maxBlt=311 us avgRender=7648 us maxRender=20143 us
+[INFO]  Animation: status=COMPLETE; final logo frame 130 is on screen
+@@ROGBOOT_EVENT:ANIMATION_COMPLETE@@
+@@ROGBOOT_EVENT:ANIMATION_DONE_HOLDING_FINAL@@
+@@ROGBOOT_EVENT:RESULT_SCREEN@@
+[2J[01;01HROG BOOT ANIMATION LOADER - DEMO RESULT
+======================================
+
+Animation result : COMPLETE
+Frames           : played=131 sequential=131 lastIndex=130/135
+Logo hold        : frame 130 held across 5 blank source slots
+Frame rate       : source=30/1 initial=30 final=30 a24=NO
+Measured FPS     : 29.92 (avg 33419 us, min 18674, max 52851)
+Intervals        : 130 (measurement valid=YES)
+Timeline         : 4497236 us total; tail hold 1352189 us
+Total run        : 5703442 us (paused 0 us, debug pauses=0)
+Late / errors    : lateTicks=0 lateSkipped=0 decErr=0 drwErr=0
+Profile avg us   : read=807 decode=6493 scale=195 blt=145 render=7648
+Dirty blits      : dirty=130 full=0 empty=1; blit pixels=4671339
+ROGPAK checks    : header/index/data CRC32 OK
+Frames presented : 131 (final logo duplicated in tail slots)
+Graphics mode    : 1280x720, BGRX, mode 9/30, request=720p
+Scaler           : 1920x1080 -> 1280x720 at (0,0), nearest
+Secure Boot      : DISABLED (SetupMode=ON, certTable=ABSENT)
+Boot device      : "ROGTEST" / \EFI\BOOT\BOOTX64.EFI
+Boot mode        : Demo (NVRAM/BootOrder/internal ESP untouched)
+Chainload status : NOT REQUIRED (DEMO)
+
+Press any key to return to firmware boot menu; R reboots.
+Auto-continue in 30 seconds.
+[INFO]  App: Demo result screen displayed; GOP=1280x720 format=BGRX scale=1280x720 at (0,0) needsScale=YES
+[INFO]  App: animation completed=YES skipped=NO played=131 sequential=131 intervals=130 measuredFPS=29.92 valid=YES adaptive24=NO decodeErr=0 drawErr=0 lateTicks=0 lateSkipped=0 finalFps=30
+[INFO]  App: key pressed on Demo result screen; returning to firmware
+[INFO]  App: exiting with SUCCESS (0x0); PakAttempted=YES PakStatus=SUCCESS
+@@ROGBOOT_EVENT:APP_EXIT@@
+BdsDxe: loading Boot0000 "UiApp" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(462CAA21-7614-4503-836E-8AB6F4662331)
+BdsDxe: starting Boot0000 "UiApp" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(462CAA21-7614-4503-836E-8AB6F4662331)

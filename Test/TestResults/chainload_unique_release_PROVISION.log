@@ -1,0 +1,7 @@
+TEST PROVISION
+volume dp=present
+bootmgfw stub exists=YES
+RogBoot.efi exists=YES
+Set Boot0010=OK
+Set Boot0011=OK
+Set BootOrder=OK (2 entries)

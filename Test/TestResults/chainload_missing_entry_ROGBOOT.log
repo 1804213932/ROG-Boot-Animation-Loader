@@ -1,0 +1,65 @@
+@@ROGBOOT_EVENT:BOOT_START@@
+[INFO]  config: loaded \EFI\ROG\config.ini (15 keys applied, 0 ignored)
+[INFO]  config: BootMode=Chainload AnimationEnabled=1 FPS=30 Size=1920x1080 Loop=0 AutoPlay=1 AllowSkip=1 DirtyRect=1 DisplayMode=Keep
+[INFO]  config: Debug=1 WriteLog=1 WindowsAutoDetect=1 Target="Windows Boot Manager" BootEntry=""
+[INFO]  TSC calibrated: 2600 ticks/us (100 ms UEFI Stall)
+[INFO]  SecureBoot: state=DISABLED variable=present SetupMode=present(1) AuditMode=absent(0) DeployedMode=absent(0)
+[INFO]  SecureBoot: PK=absent(0) KEK=absent(0) db=absent(0) dbx=absent(0) [presence only, never modified]
+[INFO]  SecureBoot: PE certificate table=ABSENT (0 bytes)
+[INFO]  SecureBoot: launch state=UNENFORCED (Safe to run unsigned development EFI on this test unit)
+[INFO]  Input: protocol=SimpleTextInputEx available=YES
+[INFO]  App: ROG Boot Animation Loader v27.0.1 starting (image=\EFI\BOOT\BOOTX64.EFI)
+[INFO]  GOP: found; mode=0/30 1024x768 format=BGRX ppsl=1024 fb=0xC0000000 fbSize=3145728
+[INFO]  GOP: modes available 1280x720=YES 1920x1080=YES; requested DisplayMode=Keep
+@@ROGBOOT_EVENT:GOP_READY@@
+[INFO]  ROGPAK: header OK version=1.0 size=1920x1080 fps=30/1 frames=136 holdFrame=130 trailingHold=5
+[INFO]  ROGPAK: headerCRC=EFD82CD0 indexCRC=3A795FC3 dataCRC=52803E79 fileSize=8652600 maxFrameSize=101311 cache=262144 bytes
+[INFO]  ROG BOOT LOADER
+[INFO]  =========================
+[INFO]   UEFI Architecture : X64
+[INFO]   GOP Status        : OK
+[INFO]   Graphics Mode     : 1024x768 (mode 0/30, requested Keep)
+[INFO]   Pixel Format      : BGRX
+[INFO]   Animation File    : FOUND
+[INFO]   Animation Format  : ROGPAK 1.0
+[INFO]   Animation Size    : 1920x1080
+[INFO]   Animation FPS     : 30/1
+[INFO]   Frame Count       : 136 (hold frame 130, trailing slots 5)
+[INFO]   Animation Status  : PLAYING
+[INFO]   Secure Boot       : DISABLED (SetupMode=ON, certTable=ABSENT)
+[INFO]   Boot Device       : "ROGTEST" / \EFI\BOOT\BOOTX64.EFI
+[INFO]   Boot Mode         : Chainload
+[INFO]   Chainload Target  : CHAINLOAD PENDING
+[INFO]  =========================
+@@ROGBOOT_EVENT:BOOT_BANNER@@
+[INFO]  Animation: ROGPAK valid, frames=136 holdFrame=130 trailingSlots=5 sourceFPS=30/1 (~30 FPS)
+[INFO]  Animation: DirtyRect optimization=ON; scaler=direct-1080p
+[INFO]  GOP: scaler source=1920x1080 dest=1024x576 at (0,96) on 1024x768; scale=nearest-neighbour
+[INFO]  GOP: scaler buffer allocated, 2359296 bytes, x-map 1024 entries, y-map 576 entries
+@@ROGBOOT_EVENT:PASS_BEGIN@@
+[INFO]  Animation: frame 0000 shown
+@@ROGBOOT_EVENT:PLAYBACK_START@@
+@@ROGBOOT_EVENT:FINAL_FRAME@@
+[INFO]  Animation: final logo frame 130 displayed (lastRendered=130 played=131 skipped=NO adaptive24=NO)
+[INFO]  Animation: summary completed=YES skipped=NO played=131 sequential=131 intervals=130 lateSkips=0 lateTicks=0 decodeErrors=0 drawErrors=0 adaptive24=NO finalFps=30
+[INFO]  Animation: timing timeline=4491918 us intervals=130 avgInterval=33378 us min=21030 us max=53756 us measuredFPS=29.96 valid=YES finalTailHold=1352739 us totalRun=5700469 us paused=0 us
+[INFO]  Animation: profile frames=131 dirtyBlits=130 fullBlits=0 emptyDraws=1 blitPixels=3005044
+[INFO]  Animation: profile avgRead=831 us maxRead=6257 us avgDecode=6157 us maxDecode=20746 us avgScale=140 us maxScale=1219 us avgBlt=119 us maxBlt=693 us avgRender=7256 us maxRender=28955 us
+[INFO]  Animation: status=COMPLETE; final logo frame 130 is on screen
+@@ROGBOOT_EVENT:ANIMATION_COMPLETE@@
+@@ROGBOOT_EVENT:ANIMATION_DONE_HOLDING_FINAL@@
+[INFO]  App: animation phase complete; entering Windows chainload
+@@ROGBOOT_EVENT:APP_CHAINLOAD_START@@
+@@ROGBOOT_EVENT:CHAINLOAD_BEGIN@@
+[INFO]  WindowsBoot: BootOrder has 3 entries
+[INFO]  WindowsBoot: Boot0001 active=1 desc="UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:03.0-1" path="" nameMatch=0 pathMatch=0
+[INFO]  WindowsBoot: Boot0000 active=1 desc="UiApp" path="" nameMatch=0 pathMatch=0
+[INFO]  WindowsBoot: Boot0002 active=1 desc="EFI Internal Shell" path="" nameMatch=0 pathMatch=0
+[ERROR] WindowsBoot: No active chainload target entry found (targetMatches=0, pathOnlyMatches=0); not guessing
+@@ROGBOOT_EVENT:CHAINLOAD_FAIL@@
+[INFO]  WindowsBoot: result status=NOT_FOUND (0x800000000000000E) bootOrder=3 nameMatches=0 pathOnlyMatches=0 chosen=NO bootEntry=0000 loadImage=0 startImage=0 childReturned=0
+[INFO]  WindowsBoot: diagnostic="No active chainload target entry found (targetMatches=0, pathOnlyMatches=0); not guessing"
+[ERROR] App: Windows chainload failed: NOT_FOUND
+@@ROGBOOT_EVENT:CHAINLOAD_FAIL_SCREEN@@
+[INFO]  App: exiting with NOT_FOUND (0x800000000000000E); PakAttempted=YES PakStatus=SUCCESS
+@@ROGBOOT_EVENT:APP_EXIT@@

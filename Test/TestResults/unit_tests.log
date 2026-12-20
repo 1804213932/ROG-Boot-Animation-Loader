@@ -1,0 +1,18 @@
+test_pack_and_verify_roundtrip (__main__.PackCliTests.test_pack_and_verify_roundtrip) ... ok
+test_bad_inputs (__main__.QoiCodecTests.test_bad_inputs) ... ok
+test_gradient_and_index (__main__.QoiCodecTests.test_gradient_and_index) ... ok
+test_random_pixels_rgb_chunks (__main__.QoiCodecTests.test_random_pixels_rgb_chunks) ... ok
+test_solid_black_long_run (__main__.QoiCodecTests.test_solid_black_long_run) ... ok
+test_bad_magic (__main__.RogPakVerifyTests.test_bad_magic) ... ok
+test_data_crc_and_frame_crc (__main__.RogPakVerifyTests.test_data_crc_and_frame_crc) ... ok
+test_header_crc (__main__.RogPakVerifyTests.test_header_crc) ... ok
+test_hold_frame_out_of_range (__main__.RogPakVerifyTests.test_hold_frame_out_of_range) ... ok
+test_pixel_compare_sample (__main__.RogPakVerifyTests.test_pixel_compare_sample) ... ok
+test_real_asset_valid (__main__.RogPakVerifyTests.test_real_asset_valid) ... ok
+test_trailing_byte (__main__.RogPakVerifyTests.test_trailing_byte) ... ok
+test_truncated (__main__.RogPakVerifyTests.test_truncated) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 25.464s
+
+OK

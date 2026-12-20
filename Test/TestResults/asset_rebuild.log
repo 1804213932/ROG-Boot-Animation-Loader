@@ -1,0 +1,10 @@
+[build_assets] extract_video: exit=0 (42.84s)
+[extract] h264 3840x2160 60/1 fps, duration=4.516700s -> 136 PNG frames at 1920x1080@30
+[build_assets] encode_qoi: exit=0 (37.685s)
+[encode_qoi] 136 frames -> 8649889 bytes (min=33468, max=101311), hold_frame=130 (auto=130, trailing_blank=5), round_trip=ok, 36.711s
+[build_assets] pack_rogpak: exit=0 (0.874s)
+[pack_rogpak] wrote ROG_ANIMATION.ROGPAK: 8652600 bytes, 136 frames, 1920x1080@30/1, sha256=f338f3e142518cd9...
+[build_assets] verify_rogpak: exit=0 (7.254s)
+[verify_rogpak] OK: ROG_ANIMATION.ROGPAK 1920x1080 136 frames (hold=130), 8652600 bytes, decoded=136, pixel_compared=136
+[build_assets] output: /home/user/work/ROG-Boot-Animation/Assets/ROG_ANIMATION.ROGPAK (8652600 bytes, sha256=f338f3e142518cd9051ed81aaee760de3c6dce812b10dc78fbcb298fd0d9a238)
+[build_assets] verified: 136 frames, hold=130, decoded=136, pixel_compared=136

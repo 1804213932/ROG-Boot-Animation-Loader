@@ -1,0 +1,56 @@
+
+=== [demo] demo_keep_1024x768: GOP/demo full playback @ 1024x768 Keep (letterbox) ===
+--- demo_keep_1024x768: PASS in 10.93s
+
+=== [demo] demo_720p_scaled: GOP mode switch 1280x720 scaled fit from 1080p asset ===
+--- demo_720p_scaled: PASS in 10.35s
+
+=== [demo] demo_1080p_exact: GOP mode switch 1920x1080 direct Blt (DirtyRect ON) ===
+--- demo_1080p_exact: PASS in 10.44s
+
+=== [demo] demo_1080p_nodirty: 1920x1080 full-frame Blt (DirtyRect OFF) baseline ===
+--- demo_1080p_nodirty: PASS in 10.51s
+
+=== [demo] esc_skip: ESC skip to final logo and latency ===
+--- esc_skip: PASS in 6.7s
+
+=== [demo] s_skip: S key skip to final logo ===
+--- s_skip: PASS in 5.64s
+
+=== [demo] f1_debug_pause_resume: F1 debug pause screen and resume ===
+--- f1_debug_pause_resume: PASS in 12.38s
+
+=== [demo] missing_rogpak: Missing ROGPAK safe error path ===
+--- missing_rogpak: PASS in 4.81s
+
+=== [demo] corrupt_rogpak_data_crc: Corrupt ROGPAK payload detected by data CRC32 ===
+--- corrupt_rogpak_data_crc: PASS in 4.95s
+
+=== [demo] truncated_rogpak_length: Truncated ROGPAK rejected by file length check ===
+--- truncated_rogpak_length: PASS in 5.0s
+
+=== [chain] chainload_unique_release: Chainload unique Windows Boot Manager (Release EFI + stub) ===
+--- chainload_unique_release: PASS in 14.5s
+
+=== [chain] chainload_hackbgrt_auto: Chainload HackBGRT custom path via Target=HackBGRT (Release EFI + stub) ===
+--- chainload_hackbgrt_auto: PASS in 14.37s
+
+=== [chain] chainload_hackbgrt_manual: Chainload HackBGRT custom path via explicit BootEntry=Boot0013 ===
+--- chainload_hackbgrt_manual: PASS in 14.24s
+
+=== [chain] chainload_hackbgrt_shortform: Chainload HackBGRT short-form Boot#### (LocateDevicePath fallback + file scan) ===
+--- chainload_hackbgrt_shortform: PASS in 15.15s
+
+=== [chain] chainload_ambiguous_no_guess: Chainload multiple name matches -> no guess/no LoadImage ===
+--- chainload_ambiguous_no_guess: PASS in 15.27s
+
+=== [chain] chainload_missing_entry: Chainload no Windows entry -> safe failure screen ===
+--- chainload_missing_entry: PASS in 11.14s
+
+=== [secure] secureboot_unsigned_rejected: Secure Boot unsigned EFI rejected by OVMF firmware ===
+--- secureboot_unsigned_rejected: PASS in 4.93s
+
+=== [secure] secureboot_signed_snakeoil: Secure Boot signed EFI accepted + state detection (test key) ===
+--- secureboot_signed_snakeoil: PASS in 10.82s
+
+TOTAL: 18 PASS, 0 FAIL, 0 SKIP

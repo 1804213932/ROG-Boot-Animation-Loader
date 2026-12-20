@@ -1,0 +1,120 @@
+[build] project : /home/user/work/ROG-Boot-Animation
+[build] EDK2    : /home/user/work/edk2
+[build] targets : RELEASE DEBUG  toolchain=GCC5  jobs=2
+[build] === RELEASE / GCC5 ===
+Build environment: Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35
+Build start time: 17:29:45, Dec.20 2026
+
+WORKSPACE        = /home/user/work/edk2
+PACKAGES_PATH    = /home/user/work/ROG-Boot-Animation
+EDK_TOOLS_PATH   = /home/user/work/edk2/BaseTools
+CONF_PATH        = /home/user/work/edk2/Conf
+PYTHON_COMMAND   = python3
+
+
+Architecture(s)  = X64
+Build target     = RELEASE
+Toolchain        = GCC5
+
+Active Platform          = /home/user/work/ROG-Boot-Animation/RogBoot/RogBoot.dsc
+
+Processing meta-data .. done!
+Building ... /home/user/work/edk2/MdePkg/Library/UefiApplicationEntryPoint/UefiApplicationEntryPoint.inf [X64]
+Building ... /home/user/work/edk2/MdePkg/Library/UefiLib/UefiLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/StackCheckLibNull/StackCheckLibNull.inf [X64]
+Building ... /home/user/work/edk2/MdePkg/Library/UefiRuntimeServicesTableLib/UefiRuntimeServicesTableLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/UefiDevicePathLib/UefiDevicePathLib.inf [X64]
+Building ... /home/user/work/edk2/MdePkg/Library/UefiMemoryAllocationLib/UefiMemoryAllocationLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/BasePrintLib/BasePrintLib.inf [X64]
+Building ... /home/user/work/edk2/MdePkg/Library/UefiBootServicesTableLib/UefiBootServicesTableLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/BaseLib/BaseLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/BaseMemoryLib/BaseMemoryLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/BaseDebugLibNull/BaseDebugLibNull.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/BasePcdLibNull/BasePcdLibNull.inf [X64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/RegisterFilterLibNull/RegisterFilterLibNull.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/ROG-Boot-Animation/RogBoot/RogBoot.inf [X64]
+Building ... /home/user/work/ROG-Boot-Animation/RogBoot/Testing/WindowsStub.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/ROG-Boot-Animation/RogBoot/Testing/Provision.inf [X64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+
+- Done -
+Build end time: 17:29:50, Dec.20 2026
+Build total time: 00:00:04
+
+[build] === DEBUG / GCC5 ===
+Build environment: Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35
+Build start time: 17:29:51, Dec.20 2026
+
+WORKSPACE        = /home/user/work/edk2
+PACKAGES_PATH    = /home/user/work/ROG-Boot-Animation
+EDK_TOOLS_PATH   = /home/user/work/edk2/BaseTools
+CONF_PATH        = /home/user/work/edk2/Conf
+PYTHON_COMMAND   = python3
+
+
+Architecture(s)  = X64
+Build target     = DEBUG
+Toolchain        = GCC5
+
+Active Platform          = /home/user/work/ROG-Boot-Animation/RogBoot/RogBoot.dsc
+
+Processing meta-data ... done!
+Building ... /home/user/work/edk2/MdePkg/Library/UefiApplicationEntryPoint/UefiApplicationEntryPoint.inf [X64]
+Building ... /home/user/work/edk2/MdePkg/Library/UefiLib/UefiLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/StackCheckLibNull/StackCheckLibNull.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/UefiRuntimeServicesTableLib/UefiRuntimeServicesTableLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/UefiDevicePathLib/UefiDevicePathLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/UefiMemoryAllocationLib/UefiMemoryAllocationLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/BasePrintLib/BasePrintLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/UefiBootServicesTableLib/UefiBootServicesTableLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/BaseLib/BaseLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/BaseMemoryLib/BaseMemoryLib.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/BaseDebugLibNull/BaseDebugLibNull.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/BasePcdLibNull/BasePcdLibNull.inf [X64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/edk2/MdePkg/Library/RegisterFilterLibNull/RegisterFilterLibNull.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/ROG-Boot-Animation/RogBoot/Testing/Provision.inf [X64]
+Building ... /home/user/work/ROG-Boot-Animation/RogBoot/RogBoot.inf [X64]
+make: Nothing to be done for 'tbuild'.
+Building ... /home/user/work/ROG-Boot-Animation/RogBoot/Testing/WindowsStub.inf [X64]
+make: Nothing to be done for 'tbuild'.
+make: Nothing to be done for 'tbuild'.
+
+- Done -
+Build end time: 17:29:55, Dec.20 2026
+Build total time: 00:00:04
+
+[build] artifacts:
+-rw-r--r-- 1 user user 71808 Dec 20 17:24 /home/user/work/edk2/Build/RogBoot/RELEASE_GCC5/X64/RogBoot.efi
+-rw-r--r-- 1 user user 10496 Dec 20 14:51 /home/user/work/edk2/Build/RogBoot/RELEASE_GCC5/X64/Provision.efi
+-rw-r--r-- 1 user user 7296 Dec 20 14:39 /home/user/work/edk2/Build/RogBoot/RELEASE_GCC5/X64/WindowsStub.efi
+-rw-r--r-- 1 user user 71808 Dec 20 17:24 /home/user/work/edk2/Build/RogBoot/DEBUG_GCC5/X64/RogBoot.efi
+-rw-r--r-- 1 user user 10496 Dec 20 14:49 /home/user/work/edk2/Build/RogBoot/DEBUG_GCC5/X64/Provision.efi
+-rw-r--r-- 1 user user 7296 Dec 20 14:38 /home/user/work/edk2/Build/RogBoot/DEBUG_GCC5/X64/WindowsStub.efi

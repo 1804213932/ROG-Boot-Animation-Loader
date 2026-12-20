@@ -1,0 +1,34 @@
+@@ROGBOOT_EVENT:BOOT_START@@
+[INFO]  config: loaded \EFI\ROG\config.ini (15 keys applied, 0 ignored)
+[INFO]  config: BootMode=Demo AnimationEnabled=1 FPS=30 Size=1920x1080 Loop=0 AutoPlay=1 AllowSkip=1 DirtyRect=1 DisplayMode=Keep
+[INFO]  config: Debug=1 WriteLog=1 WindowsAutoDetect=1 Target="Windows Boot Manager" BootEntry=""
+[INFO]  TSC calibrated: 2601 ticks/us (100 ms UEFI Stall)
+[INFO]  SecureBoot: state=DISABLED variable=present SetupMode=present(1) AuditMode=absent(0) DeployedMode=absent(0)
+[INFO]  SecureBoot: PK=absent(0) KEK=absent(0) db=absent(0) dbx=absent(0) [presence only, never modified]
+[INFO]  SecureBoot: PE certificate table=ABSENT (0 bytes)
+[INFO]  SecureBoot: launch state=UNENFORCED (Safe to run unsigned development EFI on this test unit)
+[INFO]  Input: protocol=SimpleTextInputEx available=YES
+[INFO]  App: ROG Boot Animation Loader v27.0.1 starting (image=\EFI\BOOT\BOOTX64.EFI)
+[INFO]  GOP: found; mode=0/30 1024x768 format=BGRX ppsl=1024 fb=0xC0000000 fbSize=3145728
+[INFO]  GOP: modes available 1280x720=YES 1920x1080=YES; requested DisplayMode=Keep
+@@ROGBOOT_EVENT:GOP_READY@@
+[ERROR] ROGPAK: file not found or unreadable: \EFI\ROG\ROG_ANIMATION.ROGPAK (NOT_FOUND)
+[ERROR] App: ROGPAK validation failed (NOT_FOUND)
+[INFO]  ROG BOOT LOADER
+[INFO]  =========================
+[INFO]   UEFI Architecture : X64
+[INFO]   GOP Status        : OK
+[INFO]   Graphics Mode     : 1024x768 (mode 0/30, requested Keep)
+[INFO]   Pixel Format      : BGRX
+[INFO]   Animation File    : MISSING/INVALID
+[INFO]   Animation Format  : N/A
+[INFO]   Animation Status  : ERROR (ROGPAK)
+[INFO]   Secure Boot       : DISABLED (SetupMode=ON, certTable=ABSENT)
+[INFO]   Boot Device       : "ROGTEST" / \EFI\BOOT\BOOTX64.EFI
+[INFO]   Boot Mode         : Demo
+[INFO]   Chainload Target  : NOT REQUIRED (DEMO)
+[INFO]  =========================
+@@ROGBOOT_EVENT:BOOT_BANNER@@
+@@ROGBOOT_EVENT:ASSET_ERROR_SCREEN@@
+[INFO]  App: exiting with NOT_FOUND (0x800000000000000E); PakAttempted=YES PakStatus=NOT_FOUND
+@@ROGBOOT_EVENT:APP_EXIT@@

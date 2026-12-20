@@ -1,0 +1,41 @@
+## @file
+#  Test-only QEMU/OVMF provisioning app (writes disposable VM NVRAM Boot#### entries)
+##
+## SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = Provision
+  FILE_GUID                      = 7B3C6F02-2D61-4A8E-9D39-5E0D4C0A1B02
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  Provision.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiLib
+  UefiApplicationEntryPoint
+  PrintLib
+  DevicePathLib
+  DebugLib
+  PcdLib
+
+[Protocols]
+  gEfiLoadedImageProtocolGuid           ## CONSUMES
+  gEfiSimpleFileSystemProtocolGuid      ## CONSUMES
+  gEfiDevicePathProtocolGuid            ## CONSUMES
+
+[Guids]
+  gEfiGlobalVariableGuid                ## CONSUMES
+  gEfiFileInfoGuid                      ## CONSUMES

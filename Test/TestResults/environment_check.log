@@ -1,0 +1,25 @@
+ROG Boot Animation Loader - environment check (project: /home/user/work/ROG-Boot-Animation)
+PASS python3                    /opt/python3.12/bin/python3
+PASS python version             3.12.11
+PASS Pillow                     10.4.0
+PASS ffmpeg                     /usr/bin/ffmpeg
+PASS ffprobe                    /usr/bin/ffprobe
+PASS gcc                        /usr/bin/gcc
+PASS make                       /usr/bin/make
+PASS iasl                       /usr/bin/iasl (ACPI compiler required by some EDK II modules)
+PASS git                        /usr/bin/git
+PASS EDK II tree                /home/user/work/edk2
+PASS EDK II BaseTools           built
+PASS MipiSysTLib submodule      present
+PASS project:Assets/ROG_ANIMATION.ROGPAK 9278440 bytes
+PASS project:Input/2643.mp4     1243162 bytes
+PASS project:RogBoot/RogBoot.dsc 1658 bytes
+PASS project:Tools/pack_rogpak.py 8302 bytes
+PASS project:Test/QEMU/run_tests.py 53558 bytes
+PASS qemu-system-x86_64         /usr/bin/qemu-system-x86_64 (QEMU simulation tests)
+PASS sbsign                     /usr/bin/sbsign (Secure Boot signed-image test)
+PASS mkfs.vfat                  /usr/sbin/mkfs.vfat (USB FAT32 image creation)
+PASS mcopy                      /usr/bin/mcopy (mtools for FAT32 image population)
+PASS OVMF 4M firmware           /usr/share/OVMF
+PASS OVMF Secure Boot vars      ms.fd present
+SUMMARY: FAIL=0 WARN=0

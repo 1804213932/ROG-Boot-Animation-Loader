@@ -1,0 +1,4 @@
+WINDOWS_BOOT_STUB_STARTED
+This is the QEMU test stub, not Microsoft bootmgfw.efi.
+RogBoot LoadImage + StartImage handoff reached this image successfully.
+LoadedImage LoadOptionsSize=0
