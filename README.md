@@ -2,7 +2,7 @@
 
 ![Platform](https://img.shields.io/badge/platform-UEFI%20x64-0b5fff)
 ![Firmware](https://img.shields.io/badge/EDK%20II-stable202508-2f6feb)
-![Version](https://img.shields.io/badge/version-v1.2.1-blue)
+![Version](https://img.shields.io/badge/version-v27.0.1-blue)
 ![Tests](https://img.shields.io/badge/QEMU%20tests-18%2F18%20PASS-success)
 ![License](https://img.shields.io/badge/license-BSD--2--Clause--Patent-brightgreen)
 
@@ -34,6 +34,7 @@
 - [发布 Release 的文件清单](#发布-release-的文件清单)
 - [贡献](#贡献)
 - [许可证与声明](#许可证与声明)
+- [变更日志](#变更日志)
 - [文档索引](#文档索引)
 
 ---
@@ -46,7 +47,7 @@
 - **水印清理**：资源转换阶段自动清除近黑压缩底噪，并将右上角原 bilibili 水印区域 `1280,0,1919,169` 填为纯黑；源 MP4 不被改动。
 - **性能优化**：DirtyRect 脏矩形局部缩放/Blit、整数缩放映射表、256 KiB 顺序预读、TSC 校准定时；落后时自适应降帧并跳过迟到帧，保证最终 Logo 完整显示。
 - **灵活链式启动（Chainload）**：按 `BootOrder` / `Boot####` 选择目标启动项，支持按描述匹配（`Target=HackBGRT` 或 `Target=Windows Boot Manager`）以及手动 `BootEntry=BootXXXX`；校验目标真实 EFI 路径存在、可读且具 `MZ` 头后，用 `LoadImage` + `StartImage` 交接。
-- **真实固件兼容**：v1.2.1 增加短格式 Boot#### 设备路径回退（按 HD 分区节点或包含目标文件的卷扫描 `SimpleFileSystem`），解决 GIGABYTE/AMI 固件上 `LocateDevicePath` 返回 `NOT_FOUND` 的问题。
+- **真实固件兼容**：v27.0.1 增加短格式 Boot#### 设备路径回退（按 HD 分区节点或包含目标文件的卷扫描 `SimpleFileSystem`），解决 GIGABYTE/AMI 固件上 `LocateDevicePath` 返回 `NOT_FOUND` 的问题。
 - **非破坏式部署**：一键脚本自动 UAC 提权、SHA-256 校验、备份固件启动项、挂载 ESP、仅写入 `\EFI\ROG\` 并新增一个置顶启动项；已有部署会自动切换为“原地更新 ESP 文件”模式，不改 NVRAM。支持只读预检、状态查询和卸载。
 - **可验证的工程化**：独立的 ROGPAK 校验工具、Python 单元测试、QEMU + OVMF 自动化回归测试（18 项）及完整测试日志/截图。
 - **丰富的文档**：架构、ROGPAK 字节级格式、安全启动、BitLocker、U 盘测试、正式部署、回滚、故障排查与硬件兼容性说明。
@@ -78,16 +79,16 @@ flowchart LR
 
 | 项目 | 状态 | 说明 |
 |---|---|---|
-| 固件版本 | **v1.2.1** | `RogBoot.efi` 73,536 字节，DEBUG/RELEASE 均构建成功；RELEASE SHA-256 见 `Release/SHA256SUMS.txt` |
+| 公开版本 / 固件版本 | **v27.0.1** | 首个公开版本；`RogBoot.efi` 73,536 字节，DEBUG/RELEASE 均构建成功；RELEASE SHA-256 见 `Release/SHA256SUMS.txt` |
 | 动画资源 | **已完成** | `ROG_ANIMATION.ROGPAK` 8,652,600 字节；`1920×1080@30`、136 帧、hold frame 130、85% 居中缩放、去水印；136/136 帧逐像素校验通过 |
 | 链式启动目标 | **HackBGRT 优先** | `config.chainload.sample.ini` 默认 `Target=HackBGRT`；无 HackBGRT 时可改 `Target=Windows Boot Manager` 或手动 `BootEntry=BootXXXX` |
 | 自动化测试 | **18/18 PASS** | QEMU + OVMF：10 项 Demo + 6 项链式启动（含短格式设备路径回退）+ 2 项 Secure Boot |
 | Python 工具测试 | **13/13 PASS** | QOI 编解码、ROGPAK 校验/损坏检测、真实资源校验、像素比对 |
 | 本机部署脚本 | **已实机执行** | Windows 11 + B760M 上已成功执行首次一键部署与原地更新（仅写 ESP `\EFI\ROG\`，不改 NVRAM） |
-| v1.2.1 真机启动 | **待实机日志确认** | v1.2.0 实机已能选中 `Boot0001 "HackBGRT"`，但短格式设备路径导致卷查找失败；v1.2.1 已修复并通过 QEMU，需实机重启后查看 `ROGBOOT.LOG` 验证 |
+| v27.0.1 真机启动 | **待实机日志确认** | 早期开发构建实机已能选中 `Boot0001 "HackBGRT"`，但短格式设备路径导致卷查找失败；v27.0.1 已加入卷回退并通过 QEMU，需实机更新后查看 `ROGBOOT.LOG` 验证 |
 | Secure Boot 正式签名 | **未完成** | 当前 EFI 未签名；固件开启 Secure Boot 时会拒绝加载，详见 `docs/SECURE_BOOT.md` |
 
-> **版本说明**：v1.2.0 将链式目标从固定 `bootmgfw.efi` 泛化为任意 Boot#### 实际路径，以支持 HackBGRT；v1.2.1 修复真实 GIGABYTE/AMI 固件 Boot#### 短格式设备路径下 `LocateDevicePath` 失败的问题。v1.2.1 不改变 ROGPAK 格式；85% 缩放属于资源层变更。
+> **版本说明**：v27.0.1 是项目首个公开版本，已整合对任意 Boot#### 实际路径的链式启动支持（默认 `Target=HackBGRT`）、短格式设备路径卷回退扫描、1080p 去水印动画资源、85% 居中缩放与一键部署/原地更新工具。完整变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ---
 
@@ -328,7 +329,7 @@ Python 单元测试 **13/13 PASS**（QOI 编解码往返、ROGPAK 真实资源�
 | 资源流水线 | ✅ | 136 帧逐像素比对、CRC 校验、边界检查全部通过 |
 | QEMU + OVMF 自动化回归 | ✅ 18/18 | 仅证明 UEFI 行为与打包格式；不等同于真实主板验证 |
 | 首次一键部署与原地更新（Windows 11 + B760M） | ✅ | 已真实执行：写入 ESP `\EFI\ROG\`、新增/保留启动项；备份与日志在本地 `DeploymentBackups`（不随仓库发布） |
-| v1.2.1 真机链式启动 | ⏳ 待确认 | 需更新 ESP 后重启，并在 `ROGBOOT.LOG` 中确认 `LoadImage succeeded` 与进入 Windows |
+| v27.0.1 真机链式启动 | ⏳ 待确认 | 需更新 ESP 后重启，并在 `ROGBOOT.LOG` 中确认 `LoadImage succeeded` 与进入 Windows |
 | 正式 Secure Boot 签名 | ❌ | 当前 EFI 未签名；Secure Boot 开启时会被固件拒绝 |
 | 2K/4K 真实 GOP 显示 | ❌ | QEMU 已覆盖 1024×768、1280×720、1920×1080；其他模式按整数等比 letterbox 设计 |
 | UEFI 音频/BGRT 静态 Logo | ❌ | 未实现；仅保留研究文档（见 `docs/OPTIONAL_RESEARCH.md`） |
@@ -340,6 +341,7 @@ Python 单元测试 **13/13 PASS**（QOI 编解码往返、ROGPAK 真实资源�
 ```text
 ROG-Boot-Animation/
 ├── README.md                          项目主文档（本文件）
+├── CHANGELOG.md                       版本变更日志（首个公开版本 v27.0.1）
 ├── LICENSE                            项目代码许可证（BSD-2-Clause-Patent）
 ├── .gitignore                         忽略本地部署备份、缓存与临时文件
 ├── 一键部署Windows链式启动.cmd          一键部署/更新双击入口
@@ -415,7 +417,7 @@ ROG-Boot-Animation/
 
 - 应有 `WindowsBoot: unique auto-detected entry BootXXXX`（或 `manual selector active`）；
 - 应有 `WindowsBoot: booting BootXXXX "HackBGRT" -> "\EFI\HackBGRT\loader.efi"`；
-- v1.2.1 在短格式设备路径下应出现 `LocateDevicePath failed ...; fallback volume scan matched ...`；
+- v27.0.1 在短格式设备路径下应出现 `LocateDevicePath failed ...; fallback volume scan matched ...`；
 - 随后应有 `WindowsBoot: LoadImage succeeded` 与 `CHAINLOAD_STARTIMAGE`。
 
 常见处理：
@@ -424,7 +426,7 @@ ROG-Boot-Animation/
 |---|---|---|
 | `No active chainload target entry found` | `Target` 描述不匹配 | 管理员运行 `bcdedit /enum firmware`，把 `Target` 改成实际描述，或设置 `BootEntry=BootXXXX` |
 | `Multiple active chainload target entries found` | 存在多个同名启动项 | 明确设置 `BootEntry=BootXXXX`，不要猜测 |
-| `SimpleFileSystem volume ... not found` | 旧版 v1.2.0 或设备路径异常 | 更新到 v1.2.1 后重试；仍失败则提供 `ROGBOOT.LOG` |
+| `SimpleFileSystem volume ... not found` | 早期开发构建或设备路径异常 | 更新到 v27.0.1 后重试；仍失败则提供 `ROGBOOT.LOG` |
 | 动画不显示、显示 `ASSET ERROR` | `\EFI\ROG\ROG_ANIMATION.ROGPAK` 缺失/损坏 | 重新执行一键更新；核对 `SHA256SUMS.txt`；确认 `config.ini` 中 `BootMode` 与 `Debug.Enabled` |
 | 画面卡顿或帧率低 | 固件/机器性能、4K 缩放、DirtyRect 未生效 | 查看日志 `Animation: profile`；尝试 `DisplayMode=1080p`、保持 `DirtyRect=1`；参考 `docs/TROUBLESHOOTING.md` |
 | Secure Boot 拒绝/黑屏返回菜单 | EFI 未签名 | 备份 BitLocker 恢复密钥后按 `docs/SECURE_BOOT.md` 临时关闭 Secure Boot，或配置受信任签名 |
@@ -440,7 +442,7 @@ ROG-Boot-Animation/
 
 - **未签名 EFI**：项目不包含微软 UEFI CA、厂商签名或私钥；正式启用 Secure Boot 前需要自行解决受信任签名，或仅在确认 BitLocker 恢复密钥可用后临时关闭 Secure Boot。不要删除或修改固件 PK/KEK/db/dbx 除非你完全理解风险。
 - **不修改固件/系统**：RogBoot 只读固件变量与文件系统；部署脚本仅写 ESP `\EFI\ROG\` 并新增一个 `ROG Boot Animation Loader` 固件项。卸载只删除该记录项，不删除 Windows 文件。
-- **真实机器验证范围**：首次一键部署/更新、U 盘 Demo 已在本机执行；v1.2.1 的短格式设备路径回退已在 QEMU 覆盖，但仍需在真实 B760M 上以 `ROGBOOT.LOG` 最终确认。
+- **真实机器验证范围**：首次一键部署/更新、U 盘 Demo 已在本机执行；v27.0.1 的短格式设备路径回退已在 QEMU 覆盖，但仍需在真实 B760M 上以 `ROGBOOT.LOG` 最终确认。
 - **仅 UEFI x64 + FAT**：不支持 Legacy BIOS/CSM；动画资源不含音频；无法覆盖 POST/内存训练画面。
 - **播放性能**：1920×1080 QOI 为软件解码；在较慢固件上可能自适应降至 24 FPS 并跳过迟到帧，最终 Logo 保证完整。非 16:9 GOP 使用最近邻整数缩放 + letterbox。
 - **素材与商标**：ROG 动画、`2643.mp4` 及派生帧/ROGPAK 的版权/商标权归原权利人；本项目代码许可证不授予这些媒体内容的使用权。上传公开仓库前请确认素材再分发权限，或在公开仓库中移除受版权保护的媒体资产。
@@ -456,7 +458,7 @@ GitHub 会在发布页面自动提供 `Source code (zip)` / `Source code (tar.gz
 
 | 文件 | 说明 |
 |---|---|
-| `ROG-Boot-Animation-v1.2.1-win64.zip` | **推荐完整包**：包含 `Release/`（EFI、ROGPAK、配置、`SHA256SUMS.txt`、`README_INSTALL.txt`）、`一键部署Windows链式启动.cmd`、`Tools/rogboot_onestep_deploy.ps1`、`Tools/rogboot_deploy.ps1`、`docs/INSTALL_GUIDE.md`、`docs/RECOVERY_GUIDE.md`、`LICENSE`、`LICENSES/NOTICE.md`。解压后可离线完成 U 盘 Demo + 正式部署/更新。 |
+| `ROG-Boot-Animation-v27.0.1-win64.zip` | **推荐完整包**：包含 `Release/`（EFI、ROGPAK、配置、`SHA256SUMS.txt`、`README_INSTALL.txt`）、`一键部署Windows链式启动.cmd`、`Tools/rogboot_onestep_deploy.ps1`、`Tools/rogboot_deploy.ps1`、`docs/INSTALL_GUIDE.md`、`docs/RECOVERY_GUIDE.md`、`CHANGELOG.md`、`LICENSE`、`LICENSES/NOTICE.md`。解压后可离线完成 U 盘 Demo + 正式部署/更新。 |
 | `ROG_USB_TEST.img` | 独立的 72 MiB FAT32 U 盘测试镜像（可直接 Rufus / Win32DiskImager / balenaEtcher 写入）。 |
 | `SHA256SUMS.txt` | 所有发布文件的 SHA-256 校验清单（与包内、GitHub Release Notes 中的哈希一致）。 |
 
@@ -466,7 +468,7 @@ GitHub 会在发布页面自动提供 `Source code (zip)` / `Source code (tar.gz
 |---|---|
 | `RogBoot.efi` / `BOOTX64.EFI` | 只需要替换 ESP `\EFI\ROG\RogBoot.efi` 或手动部署的高级用户（两者为同一 RELEASE 二进制）。 |
 | `ROG_ANIMATION.ROGPAK` | 只需要更新动画资源（例如 85% 居中版本）的用户。 |
-| `ROG-Boot-Animation-v1.2.1-source.zip` | 若希望 Release 附件包含带完整 `Input/`/`Test/TestResults/` 的可复现源码包；GitHub 自动源码压缩包已足够时可不传。 |
+| `ROG-Boot-Animation-v27.0.1-source.zip` | 若希望 Release 附件包含带完整 `Input/`/`Test/TestResults/` 的可复现源码包；GitHub 自动源码压缩包已足够时可不传。 |
 
 ### 不要上传
 
@@ -475,7 +477,7 @@ GitHub 会在发布页面自动提供 `Source code (zip)` / `Source code (tar.gz
 - 含个人隐私或未获授权的第三方媒体：若公开仓库不适合分发，`Input/2643.mp4`、`Input/Extracted/`、`Input/QOI/` 及 `Assets/ROG_ANIMATION.ROGPAK` 应仅在确认版权/商标许可后上传；Release 包中是否附带动画资源也请按同样标准判断。
 - 任何 `*.pfx`、`*.pem`、私钥、签名证书、BitLocker 恢复密钥或固件变量转储。
 
-**Release Notes 建议模板**：写清版本号（v1.2.1）、变更点（85% 居中缩放、去水印、HackBGRT 链式目标、短格式 Boot#### 设备路径回退、更新模式）、校验方法（`Get-FileHash -Algorithm SHA256`）、已知限制（未签名 Secure Boot、v1.2.1 实机验证状态）与升级方式（`一键部署Windows链式启动.cmd` → `UPDATE` → `REBOOT`，只覆盖 ESP `\EFI\ROG\`，不改 NVRAM）。
+**Release Notes 建议模板**：写清版本号（v27.0.1，首个公开版本）、变更点（85% 居中缩放、去水印、HackBGRT 链式目标、短格式 Boot#### 设备路径回退、更新模式；详见 `CHANGELOG.md`）、校验方法（`Get-FileHash -Algorithm SHA256`）、已知限制（未签名 Secure Boot、v27.0.1 实机验证状态）与升级方式（`一键部署Windows链式启动.cmd` → `UPDATE` → `REBOOT`，只覆盖 ESP `\EFI\ROG\`，不改 NVRAM）。
 
 ---
 
@@ -506,8 +508,15 @@ GitHub 会在发布页面自动提供 `Source code (zip)` / `Source code (tar.gz
 
 ---
 
+## 变更日志
+
+完整版本变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。当前公开版本为 **v27.0.1**（2026-12-20，首个公开版本）。
+
+---
+
 ## 文档索引
 
+- 变更日志：[`CHANGELOG.md`](CHANGELOG.md)
 - 架构与格式：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)、[`docs/ROGPAK_FORMAT.md`](docs/ROGPAK_FORMAT.md)
 - 硬件与安全：[`docs/HARDWARE_COMPATIBILITY.md`](docs/HARDWARE_COMPATIBILITY.md)、[`docs/SECURE_BOOT.md`](docs/SECURE_BOOT.md)、[`docs/BITLOCKER.md`](docs/BITLOCKER.md)
 - 测试与部署：[`docs/USB_TEST_GUIDE.md`](docs/USB_TEST_GUIDE.md)、[`docs/INSTALL_GUIDE.md`](docs/INSTALL_GUIDE.md)、[`docs/RECOVERY_GUIDE.md`](docs/RECOVERY_GUIDE.md)、[`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md)
