@@ -1,0 +1,6 @@
+$ /opt/python3.12/bin/python3 /home/user/work/ROG-Boot-Animation/Tools/verify_rogpak.py --input /home/user/work/asset1080/ROG_ANIMATION.ROGPAK --png-dir /home/user/work/asset1080_work/Extracted --report /home/user/work/asset1080_work/Meta/rogpak_verify_report.json --compare-frames
+
+--- stdout ---
+[verify_rogpak] OK: ROG_ANIMATION.ROGPAK 1920x1080 136 frames (hold=130), 9278440 bytes, decoded=136, pixel_compared=136
+
+--- stderr ---

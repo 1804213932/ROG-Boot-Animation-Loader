@@ -1,0 +1,6 @@
+$ /opt/python3.12/bin/python3 /home/user/work/ROG-Boot-Animation/Tools/encode_qoi.py --frames-dir /home/user/work/asset1080_work/Extracted --out-dir /home/user/work/asset1080_work/QOI --meta-dir /home/user/work/asset1080_work/Meta --width 1920 --height 1080
+
+--- stdout ---
+[encode_qoi] 136 frames -> 9275666 bytes (min=33468, max=120394), hold_frame=130 (auto=130, trailing_blank=5), round_trip=ok, 51.118s
+
+--- stderr ---

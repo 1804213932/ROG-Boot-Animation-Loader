@@ -1,0 +1,6 @@
+$ /opt/python3.12/bin/python3 /home/user/work/ROG-Boot-Animation/Tools/extract_video.py --input /home/user/work/ROG-Boot-Animation/Input/2643.mp4 --frames-dir /home/user/work/asset1080_work/Extracted --meta-dir /home/user/work/asset1080_work/Meta --fps 30 --width 1920 --height 1080 --clean-near-black 8 --watermark-rect 1280,0,1919,169
+
+--- stdout ---
+[extract] h264 3840x2160 60/1 fps, duration=4.516700s -> 136 PNG frames at 1920x1080@30
+
+--- stderr ---

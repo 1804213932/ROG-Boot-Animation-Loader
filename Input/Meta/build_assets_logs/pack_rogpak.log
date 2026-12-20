@@ -1,0 +1,6 @@
+$ /opt/python3.12/bin/python3 /home/user/work/ROG-Boot-Animation/Tools/pack_rogpak.py --qoi-dir /home/user/work/asset1080_work/QOI --output /home/user/work/asset1080/ROG_ANIMATION.ROGPAK --meta-dir /home/user/work/asset1080_work/Meta --width 1920 --height 1080 --fps-num 30 --fps-den 1
+
+--- stdout ---
+[pack_rogpak] wrote ROG_ANIMATION.ROGPAK: 9278440 bytes, 136 frames, 1920x1080@30/1, sha256=97f37f237ad0013c...
+
+--- stderr ---
