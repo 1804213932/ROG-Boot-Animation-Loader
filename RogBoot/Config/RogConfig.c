@@ -5,7 +5,8 @@
   Keys and values are ASCII, case-insensitive; lines starting with ';' or '#'
   are comments. Missing keys keep their built-in defaults.
 
-  SPDX-License-Identifier: BSD-2-Clause-Patent
+  SPDX-License-Identifier: LicenseRef-MITNC-1.1
+  Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 **/
 
 #include "RogConfig.h"

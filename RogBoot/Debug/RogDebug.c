@@ -5,7 +5,8 @@
   \EFI\ROG\ROGBOOT.LOG on each flush.  This avoids relying on append semantics
   of EFI_FILE_PROTOCOL.Write() at EOF, which vary between firmware FAT drivers.
 
-  SPDX-License-Identifier: BSD-2-Clause-Patent
+  SPDX-License-Identifier: LicenseRef-MITNC-1.1
+  Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 **/
 
 #include "RogDebug.h"

@@ -4,7 +4,7 @@
 ![Firmware](https://img.shields.io/badge/EDK%20II-stable202508-2f6feb)
 ![Version](https://img.shields.io/badge/version-v27.0.1-blue)
 ![Tests](https://img.shields.io/badge/QEMU%20tests-18%2F18%20PASS-success)
-![License](https://img.shields.io/badge/license-BSD--2--Clause--Patent-brightgreen)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 
 一个独立的 x64 UEFI 开机动画加载器：在固件 POST 之后、Windows Boot Manager 之前播放自定义 ROG 动画，并在动画结束后链式拉起指定的固件启动项（默认支持 **HackBGRT 2.6.0**，也可直接指向 **Windows Boot Manager**）启动 Windows 11。
 
@@ -342,7 +342,7 @@ Python 单元测试 **13/13 PASS**（QOI 编解码往返、ROGPAK 真实资源�
 ROG-Boot-Animation/
 ├── README.md                          项目主文档（本文件）
 ├── CHANGELOG.md                       版本变更日志（首个公开版本 v27.0.1）
-├── LICENSE                            项目代码许可证（BSD-2-Clause-Patent）
+├── LICENSE                            项目代码与原创文档许可证（MITNC-1.1，Source-Available）
 ├── .gitignore                         忽略本地部署备份、缓存与临时文件
 ├── 一键部署Windows链式启动.cmd          一键部署/更新双击入口
 ├── Assets/
@@ -366,7 +366,7 @@ ROG-Boot-Animation/
 │   ├── QOI/                          136 个 QOI 帧
 │   └── Meta/                          FFmpeg/构建/校验 JSON 报告与日志
 ├── LICENSES/
-│   ├── BSD-2-Clause-Patent.txt       许可证全文（与根 LICENSE 一致）
+│   ├── MITNC-1.1.txt                 许可证全文（与根 LICENSE 一致）
 │   └── NOTICE.md                     第三方组件、测试工具、品牌与素材声明
 ├── Release/                           可直接复制到 U 盘/发布的可交付目录
 │   ├── EFI/BOOT/BOOTX64.EFI          RELEASE 启动入口（RogBoot.efi 副本）
@@ -499,7 +499,7 @@ GitHub 会在发布页面自动提供 `Source code (zip)` / `Source code (tar.gz
 
 ## 许可证与声明
 
-- **项目代码与原创文档**：采用 **BSD-2-Clause-Patent** 许可证，Copyright (c) 2026 ROG Boot Animation Loader contributors。许可证全文见根目录 [`LICENSE`](LICENSE) 与 [`LICENSES/BSD-2-Clause-Patent.txt`](LICENSES/BSD-2-Clause-Patent.txt)。
+- **项目代码与原创文档**：采用 **MIT + No Capture License 1.1（MITNC-1.1）**，SPDX 标识 `LicenseRef-MITNC-1.1`，Copyright (c) 2026 ROG Boot Animation Loader contributors。许可证全文见根目录 [`LICENSE`](LICENSE) 与 [`LICENSES/MITNC-1.1.txt`](LICENSES/MITNC-1.1.txt)。该许可证为 source-available（非 OSI 开源），允许非 Excluded Party 自由使用、修改、合并、发布、分发、再许可及销售；保留文本与数据挖掘权利，并限制符合排除条件的 AI 模型提供方。完整定义与条件以 `LICENSE` 全文为准。
 - **EDK II**：项目使用 EDK II（`edk2-stable202508`，BSD-2-Clause-Patent）的头文件、库与构建系统；EDK II 源码不随本仓库分发，请单独检出并遵守其许可证。
 - **QOI**：QOI 格式由 Dominic Szablewski 创建（“Quite OK Image”，规范/参考实现为 MIT 许可证）。本项目 `Tools/qoi_codec.py` 与 `RogBoot/Animation/RogQoi.c` 按公开规范独立实现，不包含参考实现源码副本。
 - **HackBGRT**：第三方独立项目，不随本仓库分发；本项目仅通过固件启动项调用用户自行安装的 HackBGRT。

@@ -3,7 +3,7 @@
 ## 本项目代码
 
 - `RogBoot/`（除 EDK II 公共头文件外）、`Tools/`、`Scripts/`、`Test/`、`docs/` 与本仓库根目录的原创代码、构建/部署脚本及文档：
-  许可证为 `BSD-2-Clause-Patent`（全文见根目录 `LICENSE` 与 `LICENSES/BSD-2-Clause-Patent.txt`），Copyright (c) 2026 ROG Boot Animation Loader contributors。
+  许可证为 **MIT + No Capture License 1.1（MITNC-1.1，SPDX: `LicenseRef-MITNC-1.1`）**，Copyright (c) 2026 ROG Boot Animation Loader contributors；全文见根目录 `LICENSE` 与 `LICENSES/MITNC-1.1.txt`。该许可证属于 source-available（非 OSI 开源），允许非 Excluded Party 使用、修改、分发、再许可及销售，同时保留文本与数据挖掘权利并限制符合条件的 AI 模型提供方；完整定义与条件以 `LICENSE` 全文为准。
 - 代码许可证仅覆盖上述原创代码与文档，**不授予**第三方商标、动画角色形象、视频素材（`Input/2643.mp4` 及其派生的 PNG/QOI/ROGPAK 帧）或任何第三方项目的使用权；公开再分发前请自行确认素材权利。
 - 项目使用 EDK II（`edk2-stable202508`，BSD-2-Clause-Patent）的头文件、库与构建系统；EDK II 本身不随本仓库再分发，需按 README 单独检出并按 EDK II 许可证使用。
 - QOI 图像格式由 Dominic Szablewski 创建（"Quite OK Image"，规范/参考实现为 MIT 许可证）。本项目的 `Tools/qoi_codec.py` 与 `RogBoot/Animation/RogQoi.c` 是按公开 QOI 规范独立编写的实现，不包含参考实现的源代码副本。

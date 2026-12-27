@@ -14,7 +14,8 @@
     - UEFI runtime should output PCM only; AAC is converted offline by tools.
     - A conservative fixed volume cap / default-muted policy must be applied.
 
-  SPDX-License-Identifier: BSD-2-Clause-Patent
+  SPDX-License-Identifier: LicenseRef-MITNC-1.1
+  Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 **/
 
 #ifndef ROG_AUDIO_H_

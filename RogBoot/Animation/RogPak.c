@@ -8,7 +8,8 @@
     - monotonic, 8-byte aligned frame offsets with no overlap/trailing bytes
     - per-frame size limits, overall data-region CRC-32 (streamed in 64 KiB reads)
 
-  SPDX-License-Identifier: BSD-2-Clause-Patent
+  SPDX-License-Identifier: LicenseRef-MITNC-1.1
+  Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 **/
 
 #include "RogPak.h"

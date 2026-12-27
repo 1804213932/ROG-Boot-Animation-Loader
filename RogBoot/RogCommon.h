@@ -1,7 +1,8 @@
 /** @file
   ROG Boot Animation Loader - shared includes, constants and helper types.
 
-  SPDX-License-Identifier: BSD-2-Clause-Patent
+  SPDX-License-Identifier: LicenseRef-MITNC-1.1
+  Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 **/
 
 #ifndef ROG_COMMON_H_

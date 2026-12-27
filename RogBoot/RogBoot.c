@@ -11,7 +11,8 @@
     same animation path, then show playback/device report and return to firmware
     or wait for a key.  Never writes NVRAM, never writes the internal ESP.
 
-  SPDX-License-Identifier: BSD-2-Clause-Patent
+  SPDX-License-Identifier: LicenseRef-MITNC-1.1
+  Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 **/
 
 #include "RogCommon.h"

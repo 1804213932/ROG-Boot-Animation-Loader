@@ -7,7 +7,8 @@
   path and target EFI image on its own SimpleFileSystem volume, then calls
   LoadImage() + StartImage().  It never calls ExitBootServices().
 
-  SPDX-License-Identifier: BSD-2-Clause-Patent
+  SPDX-License-Identifier: LicenseRef-MITNC-1.1
+  Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 **/
 
 #include "WindowsBoot.h"

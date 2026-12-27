@@ -4,6 +4,15 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本（Semantic Versioning）](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 变更
+
+- **许可证更新**：根目录 `LICENSE` 由 `BSD-2-Clause-Patent` 更换为 **MIT + No Capture License 1.1（MITNC-1.1，SPDX: `LicenseRef-MITNC-1.1`）**，Copyright (c) 2026 ROG Boot Animation Loader contributors。同步更新 README 许可证徽章与说明、`LICENSES/NOTICE.md`、`LICENSES/MITNC-1.1.txt` 及源码 SPDX 头；移除旧的 `LICENSES/BSD-2-Clause-Patent.txt`。MITNC-1.1 属于 source-available 许可证（非 OSI 开源），允许非 Excluded Party 自由使用、修改、分发与商业使用，同时保留文本与数据挖掘权利并限制符合条件的 AI 模型提供方。
+- 第三方组件（EDK II、QOI、HackBGRT 等）的许可证与声明保持不变，仍按各自原许可证执行。
+
+---
+
 ## [v27.0.1] - 2026-12-20
 
 **首个公开版本。** 这是一个独立的 x64 UEFI 开机动画加载器：在固件 POST 之后、Windows Boot Manager 之前播放自定义 ROG 动画，并在动画结束后链式拉起指定的固件启动项（默认 **HackBGRT 2.6.0**，也可指向 **Windows Boot Manager**）启动 Windows 11。本版本合并并统一了项目全部已完成的开发成果，作为后续版本迭代的基线。
@@ -21,7 +30,7 @@
 - **Windows 一键部署/更新工具**：`一键部署Windows链式启动.cmd` 与 `Tools/rogboot_onestep_deploy.ps1`，支持 UAC 提权、SHA-256 校验、只读预检（`-DryRun`）、状态查询（`-Status`）、首次部署（`DEPLOY`）、原地更新 ESP `\EFI\ROG\`（`UPDATE`，不改 NVRAM/BootOrder）、卸载启动项（`UNINSTALL`）以及部署前备份。
 - **U 盘 Demo 模式**：`Release/ROG_USB_TEST.img`（72 MiB FAT32）与 `Release/EFI` 可直接用于零持久修改的 U 盘 F12 测试；支持 `ESC`/`S` 跳过、`F1` 调试暂停、30 秒自动继续与结果页信息展示。
 - **自动化测试体系**：Python 单元测试 **13/13 PASS**；QEMU + OVMF 自动化回归测试 **18/18 PASS**，覆盖 10 项 Demo、6 项链式启动（包含 HackBGRT 自动/手动与短格式设备路径回退）及 2 项 Secure Boot 场景。
-- **完整项目文档**：README、架构设计、ROGPAK 格式、U 盘测试、正式部署、回滚、故障排查、Secure Boot、BitLocker、硬件兼容性、可选增强研究与测试报告；附带 BSD-2-Clause-Patent 许可证与第三方声明。
+- **完整项目文档**：README、架构设计、ROGPAK 格式、U 盘测试、正式部署、回滚、故障排查、Secure Boot、BitLocker、硬件兼容性、可选增强研究与测试报告；附带项目许可证与第三方声明。
 
 ### 变更
 
@@ -43,7 +52,7 @@
 - 项目不修改 BIOS、Windows 启动文件、BCD、Secure Boot 密钥、BitLocker/TPM；部署脚本仅写入 ESP `\EFI\ROG\` 并新增一个 `ROG Boot Animation Loader` 固件启动项。
 - **真实机器验证边界**：U 盘 Demo、首次一键部署与原地更新已在 Windows 11 + GIGABYTE B760M 实机执行；v27.0.1 的短格式设备路径回退已通过 QEMU 回归，真实主板上的最终链式交接结果仍需通过实机 `ROGBOOT.LOG` 确认（查看 `LoadImage succeeded` 与 `CHAINLOAD_STARTIMAGE`）。
 - 仅支持 UEFI x64 + FAT 启动介质；不支持 Legacy BIOS/CSM；不播放音频；不替换或修改固件 BGRT 静态 Logo。
-- 动画素材与 ASUS/ROG/GIGABYTE/Microsoft 等商标归原权利人所有，不属于代码许可证（BSD-2-Clause-Patent）的授权范围；公开再分发前请确认素材权利。
+- 动画素材与 ASUS/ROG/GIGABYTE/Microsoft 等商标归原权利人所有，不属于代码许可证的授权范围；公开再分发前请确认素材权利。
 
 ### 验证
 

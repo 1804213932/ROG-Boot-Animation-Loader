@@ -15,7 +15,8 @@
   to HoldFrameIndex are displayed, then the complete logo is held across the
   tail slots and for ROG_FINAL_HOLD_MS.
 
-  SPDX-License-Identifier: BSD-2-Clause-Patent
+  SPDX-License-Identifier: LicenseRef-MITNC-1.1
+  Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 **/
 
 #include "RogAnimation.h"

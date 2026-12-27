@@ -18,7 +18,8 @@
     - Every frame is presented in a single Blt call (no tearing/flicker inside
       a frame); black bars are cleared once before playback.
 
-  SPDX-License-Identifier: BSD-2-Clause-Patent
+  SPDX-License-Identifier: LicenseRef-MITNC-1.1
+  Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 **/
 
 #include "RogGraphics.h"
